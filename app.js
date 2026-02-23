@@ -55,7 +55,47 @@ const TIPS = [
   "Se vier um pensamento, diga: 'eu vejo voce' e volte ao ar.",
   "A tranquilidade nao e ausencia de medo; e presenca de cuidado.",
   "O agora nao exige perfeicao. So presenca.",
+  "O corpo gosta de previsibilidade. Este ritmo e um abraco.",
+  "Seus ombros podem cair um pouco. Deixe o peso ir.",
+  "O coracao pode bater rapido e ainda assim voce pode ficar bem.",
+  "Respirar devagar e uma forma de dizer: 'esta tudo bem'.",
+  "Se a mente correr, voce fica com o ar. Ele te traz de volta.",
+  "Voce nao esta atrasado(a). Voce esta aqui.",
+  "O desconforto nao e perigo. Ele passa.",
+  "Uma exalacao longa ajuda o corpo a desacelerar.",
+  "Diminua o volume do mundo por alguns segundos.",
+  "Voce pode ser gentil e firme ao mesmo tempo.",
+  "Sinta os pes no chao. Apoio e agora.",
+  "Se a cabeca ficar cheia, volte para a contagem.",
+  "Solte a lingua do ceu da boca. Relaxe o rosto.",
+  "O ar entra sozinho. Voce so precisa permitir.",
+  "Menos forca, mais constancia.",
+  "Um pensamento e so um pensamento. Voce escolhe o foco.",
+  "Voce pode observar sem reagir.",
+  "O corpo entende quando voce alonga a saida do ar.",
+  "Nao existe 'perfeito'. Existe presente.",
+  "Se vier a pressa, responda com lentidao.",
+  "Respire como quem abre uma janela.",
+  "Deixe o ar sair ate o fim, sem apertar.",
+  "Voce nao precisa ganhar da ansiedade. So atravesse.",
+  "Este momento ja esta passando. Continue respirando.",
+  "Se sentir tensao, relaxe a barriga na exalacao.",
+  "A calma chega em gotas. Cada ciclo conta.",
+  "Voce e maior do que esta sensacao.",
+  "Fique com o simples: inspire, segure, expire.",
+  "Tudo o que voce precisa agora cabe em um sopro.",
+  "Seu ritmo interno pode desacelerar com voce.",
+  "Uma pausa nao e perda de tempo. E cuidado.",
+  "Voce esta treinando o corpo a confiar.",
+  "O ar frio entrando. O ar morno saindo.",
+  "Se o pensamento insistir, agradeca e volte para o ar.",
+  "Voce pode recomecar a qualquer segundo.",
 ];
+
+// "Loading tips" pacing (slower = calmer).
+const TIP_FIRST_SWAP_MS = 5200;
+const TIP_MIN_INTERVAL_MS = 6200;
+const TIP_JITTER_MS = 2600;
 
 const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
@@ -136,7 +176,7 @@ function setPhase(i) {
   els.phaseHint.textContent = phase.hint;
 
   setTip(phaseSpecificTip(phase));
-  nextTipSwapMs = phaseStartMs + 2200;
+  nextTipSwapMs = phaseStartMs + TIP_FIRST_SWAP_MS;
 
   // Reset ring to full at phase start.
   els.ringProgress.style.strokeDashoffset = "0";
@@ -234,7 +274,7 @@ function tick() {
 
   if (t >= nextTipSwapMs) {
     setTip(pickTip());
-    nextTipSwapMs = t + 2600 + Math.random() * 700;
+    nextTipSwapMs = t + TIP_MIN_INTERVAL_MS + Math.random() * TIP_JITTER_MS;
   }
 
   if (elapsed >= phaseDurationMs) {
