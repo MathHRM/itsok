@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Respiracao 4-7-8</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Manrope:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="shell" aria-label="Respiracao 4-7-8">
+        <header class="header">
+          <p class="kicker">Respiracao guiada</p>
+          <h1>4-7-8</h1>
+          <p class="sub">Um ritmo simples para desacelerar e voltar ao agora.</p>
+        </header>
+
+        <div class="card" role="group" aria-label="Cronometro e controles">
+          <div class="timer" aria-label="Cronometro">
+            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <defs>
+                <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="2.2" result="blur" />
+                  <feColorMatrix
+                    in="blur"
+                    type="matrix"
+                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .85 0"
+                    result="glow"
+                  />
+                  <feMerge>
+                    <feMergeNode in="glow" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <circle class="ring__track" cx="60" cy="60" r="52" />
+              <circle class="ring__progress" cx="60" cy="60" r="52" />
+            </svg>
+
+            <div class="timer__center" aria-live="polite" aria-atomic="true">
+              <div class="phase" id="phaseLabel">Pronto</div>
+              <div class="seconds" id="seconds">19</div>
+              <div class="hint" id="phaseHint">Toque em iniciar e siga o ritmo.</div>
+            </div>
+          </div>
+
+          <div class="tips" aria-label="Dicas">
+            <div class="tips__label">Dicas (como tela de carregamento)</div>
+            <div class="tips__text" id="tip" aria-live="polite" aria-atomic="true">
+              Voce nao precisa correr: voce so precisa respirar.
+            </div>
+          </div>
+
+          <div class="meta" aria-label="Progresso">
+            <div class="pill" title="Ciclos completos">
+              <span class="pill__label">Ciclos</span>
+              <span class="pill__value" id="cycles">0</span>
+            </div>
+            <div class="pill" title="Fase atual">
+              <span class="pill__label">Fase</span>
+              <span class="pill__value" id="phaseShort">-</span>
+            </div>
+          </div>
+
+          <div class="controls" aria-label="Controles">
+            <button class="btn btn--primary" id="startStop" type="button">
+              <span class="btn__shine" aria-hidden="true"></span>
+              <span class="btn__text">Iniciar</span>
+            </button>
+            <button class="btn btn--ghost" id="reset" type="button">Reiniciar</button>
+          </div>
+
+          <footer class="footer">
+            <p class="footer__note">
+              Se sentir tontura ou desconforto, pare e respire normalmente.
+            </p>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
